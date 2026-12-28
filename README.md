@@ -1,6 +1,6 @@
 # atc-sim
 
-_atc-sim is a real-time air traffic control simulation game inspired by Mini Airways._
+_atc-sim is a real-time air traffic control simulation game inspired by [Mini Airways](https://store.steampowered.com/app/2289650/Mini_Airways_ATC_simulator/)._
 
 Players take on the role of air traffic control, responsible for managing airport runway operations and vectoring aircraft to their destinations via drag-and-drop mouse events - all the while keeping them within the airspace bounds, avoiding mid-air collisions, and preventing the queue of backlogged departing planes from overflowing.
 
