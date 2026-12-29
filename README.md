@@ -23,15 +23,15 @@ https://github.com/user-attachments/assets/6cc13b24-95f6-407e-97f9-24afd43a4a0c
 
 #### Departing Aircraft
 
-When a player attempts to vector a departing aircraft to its corresponding waypoint, the game provides visual feedback on the validity its flight path by calculating if the plane can reach the waypoint within a single turn _(followed by fixed-heading flight)_. 
+When a player attempts to snap a departing aircraft to its corresponding waypoint, the game provides visual feedback on the validity of its flight path by calculating if the plane can reach the waypoint within a single turn _(followed by fixed-heading flight)_. 
 
-`Waypoint.isReachable()` computes the aircraft's turning circle _(circle traced by the plane turning at its max rate)_ on the side it would turn to achieve the waypoint heading in the least time, then evaluates to true or false subject to the waypoint's position relative to the circle
-1. The waypoint is **inside** of the turning circle: the waypoint **cannot** be reached in a single turn **>>** flight path is invalid (**red**)
-2. The waypoint is **outside** of the turning circle: the waypoint **can** be reached in a single turn **>>** flight path is valid (**green**)
+The check computes the aircraft's turning circle _(circle traced by the plane turning at its max rate)_ on the side it would turn to achieve the waypoint heading in the least time, then evaluates to true or false subject to the waypoint's position relative to the circle
+1. The waypoint is **inside** of the turning circle: the waypoint **cannot** be reached in a single turn **>>** flight path is **invalid** (**red**)
+2. The waypoint is **outside** of the turning circle: the waypoint **can** be reached in a single turn **>>** flight path is **valid** (**green**)
 
 #### Arriving Aircraft
 
-When a player attempts to vector an arriving aircraft to either of the two runways, the game checks if the approach is valid given the plane's current position and heading relative to the runway.
+When a player attempts to snap an arriving aircraft to either of the two runways, the game checks if the approach is valid given the plane's current position and heading relative to the runway.
 
 The check is performed against a point 70 px ahead of the runway start - both the plane's bearing to that point and its heading must be within set error tolerances, with strictness depending on distance from the runway. This ensures that any landing aircraft has sufficient distance to make up its bearing & heading error such that it arrives at the 70 px point both on the runway centreline and facing runway heading.
  
